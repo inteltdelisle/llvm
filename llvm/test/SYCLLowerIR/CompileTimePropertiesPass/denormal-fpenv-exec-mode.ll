@@ -29,13 +29,13 @@ entry:
 }
 
 ; -fdenormal-fp-math-f32=preserve-sign: 32 only.
-define spir_kernel void @KernelFTZ32() #1 {
+define spir_kernel void @KernelIEEEFTZ32() #1 {
 entry:
   ret void
 }
 
 ; -fdenormal-fp-math=preserve-sign -fdenormal-fp-math-f32=ieee: 64 and 16.
-define spir_kernel void @KernelFTZF32IEEE() #2 {
+define spir_kernel void @KernelFTZIEEE32() #2 {
 entry:
   ret void
 }
@@ -106,9 +106,9 @@ entry:
 ; CHECK-DAG: !{ptr @KernelFTZ, i32 [[FTZ:4460]], i32 64}
 ; CHECK-DAG: !{ptr @KernelFTZ, i32 [[FTZ]], i32 32}
 ; CHECK-DAG: !{ptr @KernelFTZ, i32 [[FTZ]], i32 16}
-; CHECK-DAG: !{ptr @KernelFTZ32, i32 [[FTZ]], i32 32}
-; CHECK-DAG: !{ptr @KernelFTZF32IEEE, i32 [[FTZ]], i32 64}
-; CHECK-DAG: !{ptr @KernelFTZF32IEEE, i32 [[FTZ]], i32 16}
+; CHECK-DAG: !{ptr @KernelIEEEFTZ32, i32 [[FTZ]], i32 32}
+; CHECK-DAG: !{ptr @KernelFTZIEEE32, i32 [[FTZ]], i32 64}
+; CHECK-DAG: !{ptr @KernelFTZIEEE32, i32 [[FTZ]], i32 16}
 ; CHECK-DAG: !{ptr @KernelPZero, i32 [[FTZ]], i32 64}
 ; CHECK-DAG: !{ptr @KernelPZero, i32 [[FTZ]], i32 32}
 ; CHECK-DAG: !{ptr @KernelPZero, i32 [[FTZ]], i32 16}
@@ -122,9 +122,9 @@ entry:
 ; CHECK-DAG: !{ptr @KernelFPControl, i32 [[DENORM_PRESERVE:4459]], i32 64}
 
 ; Modes that must not be derived from denormal_fpenv.
-; NEG-NOT: !{ptr @KernelFTZ32, i32 {{[0-9]+}}, i32 64}
-; NEG-NOT: !{ptr @KernelFTZ32, i32 {{[0-9]+}}, i32 16}
-; NEG-NOT: !{ptr @KernelFTZF32IEEE, i32 {{[0-9]+}}, i32 32}
+; NEG-NOT: !{ptr @KernelIEEEFTZ32, i32 {{[0-9]+}}, i32 64}
+; NEG-NOT: !{ptr @KernelIEEEFTZ32, i32 {{[0-9]+}}, i32 16}
+; NEG-NOT: !{ptr @KernelFTZIEEE32, i32 {{[0-9]+}}, i32 32}
 ; NEG-NOT: !{ptr @KernelDynFTZ32, i32 {{[0-9]+}}, i32 64}
 ; NEG-NOT: !{ptr @KernelDynFTZ32, i32 {{[0-9]+}}, i32 16}
 ; NEG-NOT: !{ptr @KernelIEEE,
